@@ -1,0 +1,59 @@
+@page
+@model MedicineRecords.Pages.Medicines.IndexModel
+@{ ViewData["Title"] = "Ліки"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Ліки</h1>
+    <div>
+        <a asp-page="Index" asp-page-handler="Export" asp-route-search="@Model.Search" class="btn btn-outline-secondary">Експорт CSV</a>
+        <a asp-page="Create" class="btn btn-success">Додати</a>
+    </div>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input asp-for="Search" class="form-control" placeholder="Пошук за назвою" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Шукати</button>
+        <a asp-page="Index" class="btn btn-link">Скинути</a>
+    </div>
+</form>
+
+<table class="table table-striped table-hover align-middle">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Назва</th>
+            <th>Виробник</th>
+            <th>Ціна, грн</th>
+            <th>Термін придатності</th>
+            <th>Кількість</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var m in Model.Medicines)
+    {
+        <tr>
+            <td>@m.Id</td>
+            <td>@m.Name</td>
+            <td>@m.Manufacturer</td>
+            <td>@m.Price.ToString("F2")</td>
+            <td>@m.ExpiryDate.ToString("dd.MM.yyyy")</td>
+            <td>@m.Quantity</td>
+            <td>
+                <a asp-page="Details" asp-route-id="@m.Id" class="btn btn-sm btn-outline-primary">Деталі</a>
+                <form method="post" asp-page-handler="Delete" asp-route-id="@m.Id" class="d-inline"
+                      onsubmit="return confirm('Видалити запис?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Видалити</button>
+                </form>
+            </td>
+        </tr>
+    }
+    @if (!Model.Medicines.Any())
+    {
+        <tr><td colspan="7" class="text-center text-muted">Нічого не знайдено</td></tr>
+    }
+    </tbody>
+</table>

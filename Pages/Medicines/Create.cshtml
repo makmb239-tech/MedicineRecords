@@ -1,0 +1,34 @@
+@page
+@model MedicineRecords.Pages.Medicines.CreateModel
+@{ ViewData["Title"] = "Новий препарат"; }
+
+<h1 class="h3">Новий препарат</h1>
+<form method="post" class="col-md-6">
+    <div class="mb-3">
+        <label asp-for="Medicine.Name" class="form-label">Назва</label>
+        <input asp-for="Medicine.Name" class="form-control" />
+        <span asp-validation-for="Medicine.Name" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Medicine.Manufacturer" class="form-label">Виробник</label>
+        <input asp-for="Medicine.Manufacturer" class="form-control" />
+        <span asp-validation-for="Medicine.Manufacturer" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Medicine.Price" class="form-label">Ціна, грн</label>
+        <input asp-for="Medicine.Price" type="number" step="0.01" class="form-control" />
+        <span asp-validation-for="Medicine.Price" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Medicine.ExpiryDate" class="form-label">Термін придатності</label>
+        <input asp-for="Medicine.ExpiryDate" type="date" class="form-control" />
+        <span asp-validation-for="Medicine.ExpiryDate" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Medicine.Quantity" class="form-label">Кількість</label>
+        <input asp-for="Medicine.Quantity" type="number" class="form-control" />
+        <span asp-validation-for="Medicine.Quantity" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Зберегти</button>
+    <a asp-page="Index" class="btn btn-link">Скасувати</a>
+</form>
